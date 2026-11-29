@@ -68,7 +68,7 @@ pub fn convert(value: Int, from: ArrowTimeUnit, to: ArrowTimeUnit) -> Int
     let t = ticks_per_second(to)
     if t >= f
         return value * (t / f)
-    floor_div(value, f / t)
+    int.floor_div(value, f / t)
 
 // Whether a narrowing conversion of this value loses anything.
 //
@@ -106,7 +106,7 @@ pub fn civil_to_date32(d: civil.CivilDate) -> Result<Int, ArrowFault>
 // A `Date64` millisecond count as a civil date, truncating toward the
 // start of the day.
 pub fn date64_to_civil(millis: Int) -> Result<civil.CivilDate, ArrowFault>
-    Ok(civil.date_from_epoch_day(floor_div(millis, 86400000)))
+    Ok(civil.date_from_epoch_day(int.floor_div(millis, 86400000)))
 
 // A civil date as a `Date64` millisecond count, which is always a
 // multiple of 86_400_000.
@@ -155,7 +155,7 @@ pub fn civil_to_time(t: civil.CivilTime, u: ArrowTimeUnit) -> Result<Int, ArrowF
 // civil value and never a `Zoned`.
 pub fn timestamp_to_civil(value: Int, u: ArrowTimeUnit) -> Result<civil.CivilDateTime, ArrowFault>
     let per_day = 86400 * ticks_per_second(u)
-    let days = floor_div(value, per_day)
+    let days = int.floor_div(value, per_day)
     let within = value - days * per_day
     Ok(civil.datetime(civil.date_from_epoch_day(days), time_of_nanos(convert(within, u, ArrowNano))))
 
@@ -202,7 +202,7 @@ pub fn unit_of(t: ArrowType) -> Result<ArrowTimeUnit, ArrowFault>
 // always succeeds within range.
 pub fn duration_to_delta(value: Int, u: ArrowTimeUnit) -> Result<civil.TimeDelta, ArrowFault>
     let per = ticks_per_second(u)
-    let secs = floor_div(value, per)
+    let secs = int.floor_div(value, per)
     Ok(TimeDelta { secs: secs, nanos: (value - secs * per) * (1000000000 / per) })
 
 // The months, days and nanoseconds an interval element carries.
@@ -229,14 +229,6 @@ pub fn interval_unit_name(u: ArrowIntervalUnit) -> Str
         ArrowYearMonth    => "YEAR_MONTH"
         ArrowDayTime      => "DAY_TIME"
         ArrowMonthDayNano => "MONTH_DAY_NANO"
-
-// `a / b` rounded toward negative infinity, for a positive `b`.
-fn floor_div(a: Int, b: Int) -> Int
-    let q = a / b
-    if a % b != 0 and a < 0
-        q - 1
-    else
-        q
 
 fn value_out_of_int32(v: Int) -> Bool
     v < -2147483648 or v > 2147483647

@@ -544,7 +544,7 @@ pub fn schema_ok(s: ArrowSchema) -> Bool
 pub fn field_paths(s: ArrowSchema) -> [Str]
     var out: [Str] = []
     for f in s.fields
-        paths_of(f, "", out)
+        paths_of(f, "", var out)
     out
 
 // How many field nodes a batch of this schema carries — the length of
@@ -634,7 +634,7 @@ fn paths_of(f: ArrowField, prefix: Str, var out: [Str])
     list.push(out, here)
     if f.dictionary == None
         for c in f.children
-            paths_of(c, here, out)
+            paths_of(c, here, var out)
 
 // How many buffers the walk from this field carries.  A
 // dictionary-encoded field's array holds indices, so it has the index

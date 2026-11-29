@@ -5,6 +5,15 @@ All notable changes to arrow-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.3 — 2026-11-29
+
+### Changed
+
+- Internal: the time conversions call `int.floor_div` in place of the private `floor_div` of `arrowtime`, and the IPC reader reads a signed 32-bit length with `bits.sign_extend` in place of a hand-written subtraction. No public signature and no answer changed.
+- The five calls of `paths_of` and `finish` write the `var` marker on the argument that the callee writes, which the toolchain asks for (E2050); the build prints no warning.
+
+This release requires novo 0.26.3 or later.
+
 ## 0.1.2 — 2026-10-25
 
 The tests now cover the error paths and the refusal arms that the coverage gate reports, and a region that cannot run carries a `cov: skip` marker with its reason.  No signature and no behaviour changed.

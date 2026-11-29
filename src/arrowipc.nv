@@ -621,11 +621,7 @@ fn word(src: Bytes, at: Int) -> Int
     v
 
 fn int32(src: Bytes, at: Int) -> Int
-    let v = word(src, at)
-    if v >= 2147483648
-        v - 4294967296
-    else
-        v
+    bits.sign_extend(word(src, at), 32)
 
 fn magic_at(src: Bytes, at: Int) -> Bool
     let want = [65, 82, 82, 79, 87, 49]

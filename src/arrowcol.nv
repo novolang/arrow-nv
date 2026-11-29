@@ -463,7 +463,7 @@ pub fn node_paths(b: ArrowBatch) -> [Str]
             b.schema.fields[i].children
         else
             []
-        paths_of(b.columns[i], name, children, out)
+        paths_of(b.columns[i], name, children, var out)
     out
 
 // ── Checking ────────────────────────────────────────────────────────
@@ -671,7 +671,7 @@ fn paths_of(a: ArrowArray, here: Str, fields: [ArrowField], var out: [Str])
             fields[k].children
         else
             []
-        paths_of(a.children[k], "${here}.${name}", grand, out)
+        paths_of(a.children[k], "${here}.${name}", grand, var out)
 
 // The faults of buffers too short for the elements an array reaches.
 fn sizes_fault(body: Bytes, a: ArrowArray, path: Str) -> [ArrowFault]

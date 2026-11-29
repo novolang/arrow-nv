@@ -341,7 +341,7 @@ pub fn write_all<S: Write[e]>(mode: ArrowIpcMode, s: ArrowSchema, batches: [Arro
             if here >= sent_before
                 w = write_dictionary(w, d, here > 0, var c)!.0
         w = write_batch(w, batches[k], bodies[k], var c)!.0
-    w = finish(w, c)!.0
+    w = finish(w, var c)!.0
     let out = bytes.slice(c.finish(), 0, w.written)
     var done = 0
     loop
